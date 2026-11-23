@@ -48,9 +48,9 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: "desc" },
     });
 
-    const membersWithTotals = members.map((m) => {
-      const totalContributions = m.depositsSubmitted.reduce((sum, d) => sum + d.amount, 0);
-      const totalDeductions = m.deductionsReceived.reduce((sum, d) => sum + d.amount, 0);
+    const membersWithTotals = members.map((m: any) => {
+      const totalContributions = m.depositsSubmitted.reduce((sum: number, d: any) => sum + d.amount, 0);
+      const totalDeductions = m.deductionsReceived.reduce((sum: number, d: any) => sum + d.amount, 0);
       return {
         id: m.id,
         fullName: m.fullName,

@@ -84,7 +84,7 @@ export async function GET(req: NextRequest) {
       },
       include: { meeting: true },
     });
-    const totalMeetingFees = meetingAttendances.reduce((sum, ma) => sum + (ma.meeting.meetingFee || 0), 0);
+    const totalMeetingFees = meetingAttendances.reduce((sum: number, ma: any) => sum + (ma.meeting.meetingFee || 0), 0);
 
     // Recent Pending Deposits (Verification Queue)
     const pendingDeposits = await prisma.paymentSubmission.findMany({

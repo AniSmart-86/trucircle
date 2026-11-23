@@ -66,9 +66,9 @@ export async function GET(req: NextRequest) {
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const personalMonthlyTrend = monthNames.map((name, index) => {
       const depositsInMonth = memberApprovedDepositsYear.filter(
-        (d) => new Date(d.paymentDate).getMonth() === index
+        (d: any) => new Date(d.paymentDate).getMonth() === index
       );
-      const totalAmount = depositsInMonth.reduce((sum, d) => sum + d.amount, 0);
+      const totalAmount = depositsInMonth.reduce((sum: number, d: any) => sum + d.amount, 0);
       return {
         month: name,
         monthIndex: index + 1,
@@ -93,8 +93,8 @@ export async function GET(req: NextRequest) {
       where: { associationId },
     });
 
-    const categoryBreakdown = categoryApproved.map((item) => {
-      const cat = categories.find((c) => c.id === item.categoryId);
+    const categoryBreakdown = categoryApproved.map((item: any) => {
+      const cat = categories.find((c: any) => c.id === item.categoryId);
       return {
         categoryId: item.categoryId,
         name: cat?.name || "Other",
@@ -136,11 +136,11 @@ export async function GET(req: NextRequest) {
     // Calculate group contributors count per month
     const groupMonthlyActivity = monthNames.map((name, index) => {
       const inMonth = groupApprovedDeposits.filter(
-        (d) => new Date(d.paymentDate).getMonth() === index
+        (d: any) => new Date(d.paymentDate).getMonth() === index
       );
       // Unique members who contributed
-      const uniqueMemberIds = new Set(inMonth.map((d) => d.memberId));
-      const totalAmount = inMonth.reduce((sum, d) => sum + d.amount, 0);
+      const uniqueMemberIds = new Set(inMonth.map((d: any) => d.memberId));
+      const totalAmount = inMonth.reduce((sum: number, d: any) => sum + d.amount, 0);
       return {
         month: name,
         monthIndex: index + 1,
@@ -153,7 +153,7 @@ export async function GET(req: NextRequest) {
     let monthlyContributorsList: any[] = [];
     if (selectedMonth !== null) {
       const depositsInSelectedMonth = groupApprovedDeposits.filter(
-        (d) => new Date(d.paymentDate).getMonth() === selectedMonth - 1
+        (d: any) => new Date(d.paymentDate).getMonth() === selectedMonth - 1
       );
 
       const memberMap: Record<string, {

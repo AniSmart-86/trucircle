@@ -54,12 +54,12 @@ export async function GET(req: NextRequest) {
       },
       include: { meeting: true },
     });
-    const totalMeetingFees = meetingAttendances.reduce((sum, ma) => sum + (ma.meeting.meetingFee || 0), 0);
+    const totalMeetingFees = meetingAttendances.reduce((sum: number, ma: any) => sum + (ma.meeting.meetingFee || 0), 0);
 
     // Cumulative stats
-    const totalApprovedContributions = approvedDepositsYear.reduce((sum, d) => sum + d.amount, 0);
-    const totalPlatformFees = approvedDepositsYear.reduce((sum, d) => sum + d.platformFee, 0);
-    const totalDeductions = deductionsYear.reduce((sum, d) => sum + d.amount, 0);
+    const totalApprovedContributions = approvedDepositsYear.reduce((sum: number, d: any) => sum + d.amount, 0);
+    const totalPlatformFees = approvedDepositsYear.reduce((sum: number, d: any) => sum + d.platformFee, 0);
+    const totalDeductions = deductionsYear.reduce((sum: number, d: any) => sum + d.amount, 0);
     const openingBalance = 0; // Configurable or from prior year
     const closingBalance = openingBalance + totalApprovedContributions + totalMeetingFees - totalDeductions;
 
@@ -67,15 +67,15 @@ export async function GET(req: NextRequest) {
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const monthlySummary = monthNames.map((name, index) => {
       const depositsInMonth = approvedDepositsYear.filter(
-        (d) => new Date(d.paymentDate).getMonth() === index
+        (d: any) => new Date(d.paymentDate).getMonth() === index
       );
       const deductionsInMonth = deductionsYear.filter(
-        (d) => new Date(d.date).getMonth() === index
+        (d: any) => new Date(d.date).getMonth() === index
       );
 
-      const uniqueContributors = new Set(depositsInMonth.map((d) => d.memberId)).size;
-      const contributionsAmount = depositsInMonth.reduce((sum, d) => sum + d.amount, 0);
-      const deductionsAmount = deductionsInMonth.reduce((sum, d) => sum + d.amount, 0);
+      const uniqueContributors = new Set(depositsInMonth.map((d: any) => d.memberId)).size;
+      const contributionsAmount = depositsInMonth.reduce((sum: number, d: any) => sum + d.amount, 0);
+      const deductionsAmount = deductionsInMonth.reduce((sum: number, d: any) => sum + d.amount, 0);
 
       return {
         month: name,
@@ -102,7 +102,7 @@ export async function GET(req: NextRequest) {
     let monthlyContributors: any[] = [];
     if (selectedMonth !== null) {
       const depositsInMonth = approvedDepositsYear.filter(
-        (d) => new Date(d.paymentDate).getMonth() === selectedMonth - 1
+        (d: any) => new Date(d.paymentDate).getMonth() === selectedMonth - 1
       );
 
       const map: Record<string, {
@@ -145,8 +145,8 @@ export async function GET(req: NextRequest) {
       where: { associationId, role: "MEMBER", status: "ACTIVE" },
       select: { id: true, fullName: true, email: true, phone: true, createdAt: true },
     });
-    const contributorMemberIds = new Set(approvedDepositsYear.map((d) => d.memberId));
-    const nonContributingMembers = allMembers.filter((m) => !contributorMemberIds.has(m.id));
+    const contributorMemberIds = new Set(approvedDepositsYear.map((d: any) => d.memberId));
+    const nonContributingMembers = allMembers.filter((m: any) => !contributorMemberIds.has(m.id));
 
     // Pending & Rejected members
     const [pendingMembers, rejectedMembers] = await Promise.all([

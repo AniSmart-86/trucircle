@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
 
       await Promise.all([
         // Notify all admins in parallel
-        ...admins.map((admin) =>
+        ...admins.map((admin: any) =>
           prisma.notification.create({
             data: {
               userId: admin.id,

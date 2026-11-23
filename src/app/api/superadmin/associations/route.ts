@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: "desc" },
     });
 
-    const formatted = associations.map((a) => ({
+    const formatted = associations.map((a: any) => ({
       id: a.id,
       name: a.name,
       code: a.code,
@@ -147,7 +147,7 @@ export async function PATCH(req: NextRequest) {
         return NextResponse.json({ error: "Suspension reason is required." }, { status: 400 });
       }
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: any) => {
         await tx.association.update({
           where: { id },
           data: {
@@ -159,7 +159,7 @@ export async function PATCH(req: NextRequest) {
 
         // Revoke active sessions for all members and admins of this association
         const users = await tx.user.findMany({ where: { associationId: id }, select: { id: true } });
-        const userIds = users.map((u) => u.id);
+        const userIds = users.map((u: any) => u.id);
         await tx.session.updateMany({
           where: { userId: { in: userIds }, isRevoked: false },
           data: { isRevoked: true },
@@ -180,7 +180,7 @@ export async function PATCH(req: NextRequest) {
         message: `${association.name} workspace has been suspended without deleting any historical data.`,
       });
     } else if (action === "REACTIVATE") {
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: any) => {
         await tx.association.update({
           where: { id },
           data: {

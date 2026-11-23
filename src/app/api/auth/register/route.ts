@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     const userAgent = req.headers.get("user-agent") || "unknown";
 
     // Transaction to create Association, Admin User, Categories, and Session
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: any) => {
       // 1. Create Association (Free plan default: up to 10 members)
       const association = await tx.association.create({
         data: {

@@ -433,8 +433,6 @@ export default function MemberHistoryPage() {
         isOpen={isDepositModalOpen}
         onClose={() => setIsDepositModalOpen(false)}
         categories={categories}
-        platformFeePercent={1.5}
-        platformFeeFixed={50}
         onSuccess={fetchHistory}
       />
     </MemberLayout>

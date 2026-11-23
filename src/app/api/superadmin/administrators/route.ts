@@ -41,7 +41,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     if (action === "SUSPEND") {
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: any) => {
         await tx.user.update({
           where: { id },
           data: {

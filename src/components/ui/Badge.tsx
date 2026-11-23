@@ -8,7 +8,7 @@ interface BadgeProps {
 export function StatusBadge({ status, size = "md" }: BadgeProps) {
   const norm = status.toUpperCase();
 
-  const styles: Record<string, { bg: string; text: string; dot: string; label: string }> = {
+  const styles: Record<string, { bg: string; dot: string; label: string }> = {
     APPROVED: {
       bg: "bg-emerald-50 border-emerald-200 text-emerald-700",
       dot: "bg-emerald-500",

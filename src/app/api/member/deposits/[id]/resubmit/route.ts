@@ -5,7 +5,7 @@ import { generateTxnRef, calculatePlatformFee } from "@/lib/utils";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const user = await getSessionUser(req);
@@ -13,7 +13,7 @@ export async function POST(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
     const originalDeposit = await prisma.paymentSubmission.findUnique({
       where: { id },
       include: { category: true },
@@ -94,7 +94,7 @@ export async function POST(
       });
 
       await Promise.all([
-        ...admins.map((admin) =>
+        ...admins.map((admin: any) =>
           prisma.notification.create({
             data: {
               userId: admin.id,

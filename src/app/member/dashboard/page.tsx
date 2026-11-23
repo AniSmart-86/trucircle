@@ -283,8 +283,6 @@ export default function MemberDashboardPage() {
         isOpen={isDepositModalOpen}
         onClose={() => setIsDepositModalOpen(false)}
         categories={data?.association?.categories || []}
-        platformFeePercent={data?.association?.platformFeePercent || 1.5}
-        platformFeeFixed={data?.association?.platformFeeFixed || 50.0}
         onSuccess={fetchDashboardData}
       />
     </MemberLayout>

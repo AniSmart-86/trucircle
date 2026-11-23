@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
     const reference = generateDeductionRef();
     const deductionDate = date ? new Date(date) : new Date();
 
-    const deduction = await prisma.$transaction(async (tx) => {
+    const deduction = await prisma.$transaction(async (tx: any) => {
       // 1. Create deduction record
       const newDeduction = await tx.deduction.create({
         data: {

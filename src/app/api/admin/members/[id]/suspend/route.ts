@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const admin = await getSessionUser(req);
@@ -12,7 +12,7 @@ export async function POST(
       return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 
-    const { id } = params;
+    const { id } = await params;
     const { action, reason } = await req.json(); // action: "SUSPEND" | "REACTIVATE"
 
     const member = await prisma.user.findUnique({
@@ -31,7 +31,7 @@ export async function POST(
       return NextResponse.json({ error: "Cannot modify Superadmin account" }, { status: 403 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") || req.ip || "127.0.0.1";
+    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
 
     if (action === "SUSPEND") {
       if (!reason || !reason.trim()) {
@@ -41,7 +41,7 @@ export async function POST(
         );
       }
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: any) => {
         // Update member status
         await tx.user.update({
           where: { id: member.id },
@@ -81,7 +81,7 @@ export async function POST(
         message: `${member.fullName} has been suspended and their active sessions revoked. Financial history remains preserved.`,
       });
     } else if (action === "REACTIVATE") {
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: any) => {
         await tx.user.update({
           where: { id: member.id },
           data: {

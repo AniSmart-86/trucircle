@@ -119,7 +119,7 @@ export async function GET(req: NextRequest) {
         netBalance,
         approvedCount: myApproved._count.id,
       },
-      calendarDeposits: memberDeposits.map((d) => ({
+      calendarDeposits: memberDeposits.map((d: any) => ({
         id: d.id,
         transactionRef: d.transactionRef,
         amount: d.amount,

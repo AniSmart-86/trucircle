@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const admin = await getSessionUser(req);
@@ -59,7 +59,7 @@ export async function POST(
     const reviewedAt = new Date();
 
     // Only the status update + ledger entry stay inside the transaction (atomic core)
-    const updatedDeposit = await prisma.$transaction(async (tx) => {
+    const updatedDeposit = await prisma.$transaction(async (tx: any) => {
       if (action === "APPROVE") {
         // 1. Update deposit status to APPROVED
         const approved = await tx.paymentSubmission.update({

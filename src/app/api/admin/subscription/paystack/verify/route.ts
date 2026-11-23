@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     const periodEnd = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000); // 1 year from now
 
     // Run in transaction: update payment, update/create subscription, update association maxMembers
-    await prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx: any) => {
       // 1. Update Payment
       await tx.subscriptionPayment.update({
         where: { reference },

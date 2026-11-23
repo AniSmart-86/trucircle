@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const currentYear = new Date().getFullYear();
     const monthlyGrowth = monthNames.map((name, idx) => {
-      const count = associations.filter((a) => {
+      const count = associations.filter((a: any) => {
         const d = new Date(a.createdAt);
         return d.getFullYear() === currentYear && d.getMonth() === idx;
       }).length;
