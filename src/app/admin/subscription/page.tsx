@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { AdminLayout } from "@/components/layouts/AdminLayout";
 import { formatNaira } from "@/lib/utils";
@@ -21,7 +21,7 @@ import {
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
 
-export default function AdminSubscriptionPage() {
+function SubscriptionContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -420,5 +420,22 @@ export default function AdminSubscriptionPage() {
         </div>
       </div>
     </AdminLayout>
+  );
+}
+
+export default function AdminSubscriptionPage() {
+  return (
+    <Suspense
+      fallback={
+        <AdminLayout>
+          <div className="flex flex-col items-center justify-center min-h-[400px] text-slate-500 gap-3">
+            <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
+            <p className="text-xs font-semibold">Loading subscription details...</p>
+          </div>
+        </AdminLayout>
+      }
+    >
+      <SubscriptionContent />
+    </Suspense>
   );
 }
