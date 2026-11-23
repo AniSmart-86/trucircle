@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+/build/
+
+# Local tooling and generated files
+/.vercel/
+/coverage/
+*.tsbuildinfo
+/next-env.d.ts
+
+# Environment variables and secrets
+.env*
+!.env.example
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local OS files
+.DS_Store
+Thumbs.db
