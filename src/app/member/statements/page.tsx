@@ -95,30 +95,30 @@ export default function MemberStatementsPage() {
           </div>
 
           {/* 3 Summary Cards */}
-          <div className="grid grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-              <span className="text-slate-500 font-bold block text-[10px] uppercase">
+          <div className="grid grid-cols-3 gap-2 text-xs">
+            <div className="p-2 md:p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <span className="text-slate-500 font-bold block text-[8px] md:text-[10px] uppercase text-center">
                 Total Confirmed Contributions
               </span>
-              <span className="text-lg font-black text-emerald-800 block mt-1">
+              <span className="text-[8px] md:text-lg font-black text-emerald-800 block mt-1">
                 {formatNaira(totalContributions)}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200">
-              <span className="text-slate-500 font-bold block text-[10px] uppercase">
+            <div className="p-2 md:p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <span className="text-slate-500 font-bold block md:text-[10px] text-[8px] uppercase text-center">
                 Total Deductions Recorded
               </span>
-              <span className="text-lg font-black text-rose-800 block mt-1">
+              <span className="md:text-lg text-[8px] font-black text-rose-800 block mt-1">
                 -{formatNaira(totalDeductions)}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-900 text-white">
-              <span className="text-amber-400 font-bold block text-[10px] uppercase">
+            <div className="p-2 md:p-4 rounded-2xl bg-slate-900 text-white">
+              <span className="text-amber-400 font-bold block md:text-[10px] text-[8px] uppercase text-center">
                 Net Contribution Balance
               </span>
-              <span className="text-lg font-black text-amber-400 block mt-1">
+              <span className="md:text-lg text-[8px] font-black text-amber-400 block mt-1">
                 {formatNaira(netContribution)}
               </span>
             </div>

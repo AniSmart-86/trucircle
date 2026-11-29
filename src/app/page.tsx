@@ -27,13 +27,11 @@ export default function HomePage() {
             <Image
               src="/utuego-logo.png"
               alt="Utuego"
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               className="rounded-xl object-contain"
             />
-            <span className="font-extrabold text-slate-900 text-lg tracking-tight">
-              Utuego
-            </span>
+          
           </Link>
 
           <div className="flex items-center gap-3">
@@ -75,7 +73,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Utuego gives your Ajo, Esusu, alumni, cooperative, or welfare group a
+            Utuego gives your Ajo, Esusu, Akawo, alumni, cooperative, or welfare group a
             digital home — with a shared ledger, payment tracking, member
             management, and automatic reminders. No more scattered spreadsheets or
             missing cash.

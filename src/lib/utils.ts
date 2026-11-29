@@ -15,8 +15,8 @@ export function formatNaira(amount: number | string | null | undefined): string 
     style: "currency",
     currency: "NGN",
     currencyDisplay: "narrowSymbol",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   })
     .format(num)
     .replace("NGN", "₦");

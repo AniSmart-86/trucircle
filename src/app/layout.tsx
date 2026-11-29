@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Utuego – Group Contribution & Cooperative Finance",
   description:
     "Utuego helps associations, cooperatives, and community groups manage contributions, track finances, verify receipts, and keep every member accountable — all in one transparent workspace.",
-  keywords: "group contributions, cooperative finance, association management, Ajo, Esusu, Nigeria",
+  keywords: "group contributions, cooperative finance, association management, Ajo, Esusu, Akawo, Nigeria",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://utuego.com"),
   openGraph: {
     title: "Utuego – Group Contribution & Cooperative Finance",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
       "Transparent contribution tracking for associations, cooperatives, and community groups.",
     url: "https://utuego.com",
     siteName: "Utuego",
-    images: [{ url: "favicon.svg", width: 400, height: 400 }],
+    images: [{ url: "/favicon.svg", width: 400, height: 400 }],
     locale: "en_NG",
     type: "website",
   },
@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Utuego – Group Contribution & Cooperative Finance",
     description: "Transparent contribution tracking for associations, cooperatives, and community groups.",
-    images: ["/utuego-logo.png"],
+    images: ["/favicon.svg"],
   },
   icons: {
-    icon: "favicon.svg",
-    apple: "favicon.svg",
+    icon:[{url: "/favicon.svg", type: "image/svg+xml"}],
+    apple: "/apple-touch-icon.png",
   },
 };
 

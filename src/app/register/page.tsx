@@ -69,10 +69,8 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex flex-col items-center group">
-          <img src="/utuego-logo.png" alt="Utuego" className="w-14 h-14 mx-auto mb-3 rounded-2xl object-contain group-hover:scale-105 transition-transform" />
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Utuego
-          </h2>
+          <img src="/utuego-logo.png" alt="Utuego" className="w-20 h-20 mx-auto mb-3 rounded-2xl object-contain group-hover:scale-105 transition-transform" />
+      
         </Link>
         <p className="mt-1 text-xs text-slate-400">
           Create an association workspace as an Administrator and invite members.
