@@ -23,7 +23,7 @@ export const metadata: Metadata = {
       "Transparent contribution tracking for associations, cooperatives, and community groups.",
     url: "https://utuego.com",
     siteName: "Utuego",
-    images: [{ url: "/utuego-logo.png", width: 400, height: 400 }],
+    images: [{ url: "favicon.svg", width: 400, height: 400 }],
     locale: "en_NG",
     type: "website",
   },
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
     images: ["/utuego-logo.png"],
   },
   icons: {
-    icon: "/utuego-logo.png",
-    apple: "/utuego-logo.png",
+    icon: "favicon.svg",
+    apple: "favicon.svg",
   },
 };
 
