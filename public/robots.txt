@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+
+Disallow: /admin/
+Disallow: /member/
+Disallow: /superadmin/
+Disallow: /api/
+
+Sitemap: https://utuego.com/sitemap.xml

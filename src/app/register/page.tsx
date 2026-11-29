@@ -69,11 +69,9 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex flex-col items-center group">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-600 text-slate-950 flex items-center justify-center font-extrabold mx-auto shadow-xl shadow-amber-500/20 mb-3 group-hover:scale-105 transition-transform">
-            <Building2 className="w-8 h-8 text-slate-950" />
-          </div>
+          <img src="/utuego-logo.png" alt="Utuego" className="w-14 h-14 mx-auto mb-3 rounded-2xl object-contain group-hover:scale-105 transition-transform" />
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Akawo
+            Utuego
           </h2>
         </Link>
         <p className="mt-1 text-xs text-slate-400">
@@ -108,7 +106,7 @@ export default function RegisterPage() {
                 />
               </div>
               <span className="text-[10px] text-slate-400 mt-0.5 block">
-                This creates your private isolated multi-tenant workspace.
+                This creates your private isolated group for you.
               </span>
             </div>
 
@@ -151,7 +149,7 @@ export default function RegisterPage() {
             {/* Admin Phone */}
             <div>
               <label className="block font-bold text-slate-700 mb-1">
-                Phone Number (Optional)
+                Phone Number (WhatsApp)
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -221,11 +219,11 @@ export default function RegisterPage() {
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Creating Workspace...</span>
+                    <span>Creating...</span>
                   </>
                 ) : (
                   <>
-                    <span>Create Workspace as Admin</span>
+                    <span>Create as Chairman</span>
                     <ArrowRight className="w-4 h-4 text-amber-400" />
                   </>
                 )}

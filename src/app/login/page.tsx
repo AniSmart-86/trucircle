@@ -68,15 +68,13 @@ function LoginForm() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex flex-col items-center group">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-600 text-slate-950 flex items-center justify-center font-extrabold mx-auto shadow-xl shadow-amber-500/20 mb-3 group-hover:scale-105 transition-transform">
-            <Building2 className="w-8 h-8 text-slate-950" />
-          </div>
+          <img src="/utuego-logo.png" alt="Utuego" className="w-14 h-14 mx-auto mb-3 rounded-2xl object-contain group-hover:scale-105 transition-transform" />
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Akawo
+            Utuego
           </h2>
         </Link>
         <p className="mt-1 text-xs text-slate-400">
-          Multi-Tenant Group Contributions & Financial Management
+           Group Contributions & Financial Management
         </p>
       </div>
 
@@ -154,7 +152,7 @@ function LoginForm() {
               href="/register"
               className="inline-block w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors"
             >
-              Register Workspace as an Administrator
+              Register a new association
             </Link>
           </div>
         </div>

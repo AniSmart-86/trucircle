@@ -77,7 +77,7 @@ export function SuperadminLayout({ children }: SuperadminLayoutProps) {
             </div>
             <div>
               <span className="font-bold text-white text-sm tracking-wide block">
-                Akawo
+                Utuego
               </span>
               <span className="text-[11px] text-purple-400 font-medium">Superadmin Control</span>
             </div>

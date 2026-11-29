@@ -92,7 +92,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
               <span className="font-bold text-white text-sm tracking-wide block truncate max-w-[130px]">
                 {user?.associationName || "Association"}
               </span>
-              <span className="text-[11px] text-amber-400 font-medium">Akawo Admin</span>
+              <span className="text-[11px] text-amber-400 font-medium">Utuego Admin</span>
             </div>
           </div>
           <button

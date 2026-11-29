@@ -109,6 +109,10 @@ export async function GET(req: NextRequest) {
         platformFeePercent: association.platformFeePercent,
         platformFeeFixed: association.platformFeeFixed,
         categories: association.categories,
+        bankName: (association as any).bankName || null,
+        accountName: (association as any).accountName || null,
+        accountNumber: (association as any).accountNumber || null,
+        bankNote: (association as any).bankNote || null,
       },
       overview: {
         myTotalContributions,

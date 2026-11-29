@@ -72,9 +72,9 @@ export function MemberLayout({ children, onOpenDepositModal }: MemberLayoutProps
             </div>
             <div>
               <h1 className="text-sm font-bold text-slate-900 leading-tight">
-                {user?.associationName || "Akawo Workspace"}
+                {user?.associationName || "Utuego Workspace"}
               </h1>
-              <p className="text-xs text-slate-500 font-medium">Akawo Member</p>
+              <p className="text-xs text-slate-500 font-medium">Utuego Member</p>
             </div>
           </div>
 

@@ -57,6 +57,11 @@ model Association {
   platformFeePercent Float    @default(1.5)
   platformFeeFixed   Float    @default(50.0)
   autoReminders      Boolean  @default(true)
+  // Payment account details (admin-managed, shown to members)
+  bankName           String?
+  accountName        String?
+  accountNumber      String?
+  bankNote           String?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 

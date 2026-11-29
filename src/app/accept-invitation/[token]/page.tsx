@@ -69,7 +69,7 @@ export default function AcceptInvitationPage() {
           Join Your Association
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          Complete your registration with your official invitation link.
+          Complete your registration to join your association
         </p>
       </div>
 

@@ -17,6 +17,9 @@ import {
   Receipt,
   Clock,
   CheckCircle2,
+  Landmark,
+  Copy,
+  Check,
 } from "lucide-react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/ui/Badge";
@@ -25,6 +28,15 @@ export default function MemberDashboardPage() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyAccount = () => {
+    if (data?.association?.accountNumber) {
+      navigator.clipboard.writeText(data.association.accountNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   const fetchDashboardData = () => {
     setLoading(true);
@@ -74,6 +86,49 @@ export default function MemberDashboardPage() {
             </button>
           </div>
         </div>
+
+        {/* Payment Account Card — shown only when admin has set bank details */}
+        {data?.association?.accountNumber && (
+          <div className="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <Landmark className="w-4 h-4 text-amber-600" />
+              Where to Pay
+            </h3>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              {data.association.bankName || ""}
+            </p>
+            <div className="flex items-center gap-3 mt-1">
+              <span className="text-2xl font-black font-mono text-slate-900 tracking-widest">
+                {data.association.accountNumber}
+              </span>
+              <button
+                onClick={handleCopyAccount}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100 transition-colors text-xs font-bold"
+                title="Copy account number"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-700">Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5 font-medium">
+              {data.association.accountName || ""}
+            </p>
+            {data.association.bankNote && (
+              <p className="text-[11px] text-amber-700 mt-2 bg-amber-50 px-3 py-2 rounded-lg border border-amber-100 leading-relaxed">
+                {data.association.bankNote}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Four Financial Overview Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
