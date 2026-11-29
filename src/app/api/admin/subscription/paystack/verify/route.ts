@@ -55,8 +55,8 @@ export async function POST(req: NextRequest) {
       plan = await prisma.subscriptionPlan.create({
         data: {
           name: "Yearly Unlimited",
-          monthlyPrice: 416.67,
-          annualPrice: 5000,
+          monthlyPrice: 500,
+          annualPrice: 6000,
           maxMembers: 99999,
           storageLimitMb: 50000,
           features: JSON.stringify(["Unlimited members", "Daily & Monthly contributions", "Excel export", "Financial reports"]),
@@ -82,30 +82,8 @@ export async function POST(req: NextRequest) {
         },
       });
 
-      // 2. Check existing subscription
-      const existingSub = await tx.subscription.findFirst({
-        where: { associationId: admin.associationId! },
-      });
-
-      if (existingSub) {
-        // If current subscription is still active, extend it by 1 year from currentPeriodEnd
-        const baseDate =
-          existingSub.currentPeriodEnd > new Date()
-            ? new Date(existingSub.currentPeriodEnd)
-            : new Date();
-        const extendedEnd = new Date(baseDate.getTime() + 365 * 24 * 60 * 60 * 1000);
-
-        await tx.subscription.update({
-          where: { id: existingSub.id },
-          data: {
-            status: "ACTIVE",
-            planId: plan!.id,
-            billingCycle: "YEARLY",
-            currentPeriodStart: new Date(),
-            currentPeriodEnd: extendedEnd,
-          },
-        });
-      } else {
+  
+    
         await tx.subscription.create({
           data: {
             associationId: admin.associationId!,
@@ -116,7 +94,7 @@ export async function POST(req: NextRequest) {
             currentPeriodEnd: periodEnd,
           },
         });
-      }
+      
 
       // 3. Update Association maxMembers to unlimited (e.g. 99999)
       await tx.association.update({
