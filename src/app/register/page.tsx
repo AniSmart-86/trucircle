@@ -204,7 +204,7 @@ export default function RegisterPage() {
                 <span>Administrator Privileges</span>
               </p>
               <p>
-                As the registering administrator, you can invite members, approve deposits, schedule meetings, and manage dues in Akawo.
+                As the registering administrator, you can invite members, approve deposits, schedule meetings, and manage dues in Utu-ego.
               </p>
             </div>
 

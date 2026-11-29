@@ -23,12 +23,12 @@ export default function HomePage() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="">
             <Image
               src="/utuego-logo.png"
               alt="Utuego"
-              width={40}
-              height={40}
+              width={70}
+              height={60}
               className="rounded-xl object-contain"
             />
           
@@ -60,10 +60,7 @@ export default function HomePage() {
         </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-6">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            <span>Built for Nigerian groups & cooperatives</span>
-          </div>
+         
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight">
             Stop Chasing Members.
@@ -349,15 +346,15 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="mt-auto py-8 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
+          <div className="">
             <Image
               src="/utuego-logo.png"
               alt="Utuego"
-              width={28}
-              height={28}
+              width={50}
+              height={40}
               className="rounded-lg object-contain"
             />
-            <span className="font-extrabold text-slate-900 text-sm">Utuego</span>
+           
           </div>
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} Utuego. All rights reserved.
