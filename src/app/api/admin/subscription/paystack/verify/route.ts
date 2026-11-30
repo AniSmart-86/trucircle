@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { verifyPaystackTransaction } from "@/lib/paystack";
+import { sendEmail, generateSubscriptionConfirmationEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   try {
@@ -22,6 +23,10 @@ export async function POST(req: NextRequest) {
 
     if (!payment) {
       return NextResponse.json({ error: "Payment reference not found" }, { status: 404 });
+    }
+
+    if (payment.associationId !== admin.associationId) {
+      return NextResponse.json({ error: "Payment does not belong to your association" }, { status: 403 });
     }
 
     if (payment.status === "SUCCESS") {
@@ -118,6 +123,31 @@ export async function POST(req: NextRequest) {
         },
       });
     });
+
+    const emailHtml = generateSubscriptionConfirmationEmail(
+      admin.fullName,
+      admin.associationName || "Your association",
+      plan!.name,
+      payment.amount,
+      payment.currency,
+      reference,
+      periodStart,
+      periodEnd,
+      verifyResult.channel || "Paystack"
+    );
+
+    const emailResult = await sendEmail({
+      to: admin.email,
+      subject: `Subscription confirmed - ${plan!.name}`,
+      html: emailHtml,
+    });
+
+    if (!emailResult.success) {
+      console.error(
+        "[Subscription Email] Confirmation email could not be sent:",
+        emailResult.error
+      );
+    }
 
     return NextResponse.json({
       success: true,
