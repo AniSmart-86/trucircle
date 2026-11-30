@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
         : null,
       isSubscribed,
       planDetails: {
-        name: "Akawo Yearly Subscription",
+        name: "UTUEGO Yearly Subscription",
         yearlyPrice,
         monthlyEquivalent,
         billingCycle: "YEARLY",
